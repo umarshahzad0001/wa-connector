@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { configPaths, serverEntry, status, connect, disconnect, claudeCodeCommand } = require('../lib/connect');
+const { configPaths, serverEntry, status, connect, disconnect, diagnose, claudeCodeCommand } = require('../lib/connect');
 
 const entry = serverEntry({ packaged: true, execPath: 'C:\\P\\WA Connector.exe', resourcesPath: 'C:\\P\\resources' });
 
@@ -42,14 +42,22 @@ test('connect merges, backs up once, keeps other keys; disconnect removes only w
   assert.equal(fs.readFileSync(file, 'utf8'), '{ broken', 'broken file left alone');
 });
 
-test('Store build config folder is used when it exists', (t) => {
+test('Store build and extra profiles are found; diagnose reports each', (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wa-connector-cfg-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const env = { APPDATA: path.join(dir, 'Roaming'), LOCALAPPDATA: path.join(dir, 'Local') };
   const store = path.join(env.LOCALAPPDATA, 'Packages', 'Claude_abc123', 'LocalCache', 'Roaming', 'Claude');
-  fs.mkdirSync(store, { recursive: true });
-  fs.writeFileSync(path.join(store, 'claude_desktop_config.json'), '{}');
+  const prof = path.join(env.LOCALAPPDATA, 'ClaudeProfile-Work');
+  fs.mkdirSync(store, { recursive: true }); fs.mkdirSync(path.join(prof, 'logs'), { recursive: true });
+  fs.writeFileSync(path.join(prof, 'logs', 'main.log'), 'x\n2026-12-16 10:00:00 [info] Connected to wa-connector (7 tools)\ny\n');
   const paths = configPaths(env);
-  assert.equal(paths.length, 2);
-  assert.deepEqual(connect(entry, paths), [paths[0]], 'only existing configs are written');
+  assert.deepEqual(paths, [path.join(store, 'claude_desktop_config.json'), path.join(prof, 'claude_desktop_config.json')], 'only folders that exist, no classic one');
+  connect(entry, paths); // creates a config in each, even with no file yet
+  assert.ok(status(entry, paths).every((s) => s.state === 'connected'));
+  const report = diagnose(entry, { env, claudeExe: 'C:\\Program Files\\WindowsApps\\Claude_1\\Claude.exe' });
+  assert.match(report, /Microsoft Store build/);
+  assert.match(report, /Roaming[\\/]Claude: not present/);
+  assert.match(report, /entry OK/);
+  assert.match(report, /Connected to wa-connector \(7 tools\)/);
+  assert.match(report, /Connector program: MISSING/);
 });

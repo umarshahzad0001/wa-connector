@@ -167,6 +167,11 @@ const ui = {
   },
   'claude.status': () => ({ desktop: claude.status(claudeEntry()), code: claude.claudeCodeCommand(claudeEntry()) }),
   'claude.connect': () => { claude.connect(claudeEntry()); return ui['claude.status'](); },
+  'claude.diagnose': async () => {
+    const claudeExe = await new Promise((r) => require('node:child_process').execFile('powershell.exe', ['-NoProfile', '-Command', '(Get-Process claude -ErrorAction SilentlyContinue | Select-Object -First 1).Path'], { windowsHide: true, timeout: 10e3 }, (_e, out) => r(String(out || '').trim() || null)));
+    return `WA Connector ${app.getVersion()}\n` + claude.diagnose(claudeEntry(), { claudeExe });
+  },
+  'claude.copyText': ({ text }) => { clipboard.writeText(String(text)); return true; },
   'claude.copyCode': () => { clipboard.writeText(claude.claudeCodeCommand(claudeEntry())); return true; },
   'settings.pickOutbox': async () => {
     const r = await dialog.showOpenDialog(settingsWin, { title: 'Choose the outbox folder', properties: ['openDirectory', 'createDirectory'] });

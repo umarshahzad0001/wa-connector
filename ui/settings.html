@@ -64,6 +64,12 @@
     <p class="muted">Then fully quit Claude Desktop (tray icon, Quit) and open it again. Turn on the <b>wa-connector</b> connector in a chat.</p>
   </fieldset>
   <fieldset>
+    <legend>Not showing up in Claude?</legend>
+    <p class="muted">Checks which Claude config files exist, whether they hold the wa-connector entry, and what Claude's logs say about it. The report has file paths and log lines only, no messages or tokens.</p>
+    <div class="row"><button id="diagnose">Diagnose</button><button id="copyReport" hidden>Copy report</button></div>
+    <pre id="report" hidden></pre>
+  </fieldset>
+  <fieldset>
     <legend>Claude Code</legend>
     <p class="muted">Run this once in a terminal:</p>
     <pre id="codeCmd"></pre>

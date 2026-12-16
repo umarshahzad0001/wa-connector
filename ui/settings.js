@@ -80,5 +80,10 @@ $('connectDesktop').addEventListener('click', async () => {
   catch (e) { $('desktopState').textContent = e.message.replace(/^Error invoking remote method 'ui': (Error: )?/, ''); }
 });
 $('copyCode').addEventListener('click', async () => { await window.wac.call('claude.copyCode'); $('copyCode').textContent = 'Copied'; setTimeout(() => { $('copyCode').textContent = 'Copy command'; }, 1500); });
+$('diagnose').addEventListener('click', async () => {
+  $('report').hidden = false; $('report').textContent = 'Checking…';
+  $('report').textContent = await window.wac.call('claude.diagnose'); $('copyReport').hidden = false;
+});
+$('copyReport').addEventListener('click', async () => { await window.wac.call('claude.copyText', { text: $('report').textContent }); $('copyReport').textContent = 'Copied'; setTimeout(() => { $('copyReport').textContent = 'Copy report'; }, 1500); });
 window.addEventListener('focus', load);
 load();
