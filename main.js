@@ -112,14 +112,14 @@ function setupUpdater() {
   autoUpdater.on('update-downloaded', (i) => {
     upd.status = 'ready'; upd.version = i.version; buildMenus();
     const n = new Notification({ title: 'WA Connector update ready', body: `Version ${i.version} is downloaded. Click to restart now, or it installs when you quit.`, icon: ICON });
-    n.on('click', () => { quitting = true; autoUpdater.quitAndInstall(); });
+    n.on('click', () => { quitting = true; autoUpdater.quitAndInstall(true, true); });
     n.show();
   });
   const check = () => autoUpdater.checkForUpdates().catch(() => {}); // failures arrive on 'error'
   check(); setInterval(check, 6 * 3600e3);
 }
 const updateLabel = () => ({ idle: 'Check for updates', current: 'Up to date: check again', downloading: `Downloading ${upd.version}…`, error: 'Update check failed: try again', ready: `Restart to install ${upd.version}` })[upd.status];
-const updateClick = () => { if (upd.status === 'ready') { quitting = true; autoUpdater.quitAndInstall(); } else if (app.isPackaged) autoUpdater.checkForUpdates().catch(() => {}); };
+const updateClick = () => { if (upd.status === 'ready') { quitting = true; autoUpdater.quitAndInstall(true, true); } else if (app.isPackaged) autoUpdater.checkForUpdates().catch(() => {}); };
 
 // ---------- WA Connector's own windows ----------
 const uiPrefs = { preload: path.join(__dirname, 'preload-ui.js'), contextIsolation: true, sandbox: true, nodeIntegration: false };
