@@ -107,7 +107,8 @@ function setupUpdater() {
   autoUpdater.logger = { info: w('info'), warn: w('warn'), error: w('error'), debug: () => {} };
   autoUpdater.on('update-available', (i) => { upd.status = 'downloading'; upd.version = i.version; buildMenus(); });
   autoUpdater.on('update-not-available', () => { upd.status = 'current'; buildMenus(); });
-  autoUpdater.on('error', () => { upd.status = 'error'; buildMenus(); });
+  // A repo with no published release yet is not a failure for the user: there is simply nothing newer.
+  autoUpdater.on('error', (e) => { upd.status = /No published versions/.test(e?.message) ? 'current' : 'error'; buildMenus(); });
   autoUpdater.on('update-downloaded', (i) => {
     upd.status = 'ready'; upd.version = i.version; buildMenus();
     const n = new Notification({ title: 'WA Connector update ready', body: `Version ${i.version} is downloaded. Click to restart now, or it installs when you quit.`, icon: ICON });
