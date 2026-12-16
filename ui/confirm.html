@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>Claude wants to send a WhatsApp message</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { display: flex; flex-direction: column; height: 100vh; }
+  #msg { flex: 1; overflow: auto; white-space: pre-wrap; border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 8px 0; }
+  #msg img { max-width: 100%; max-height: 220px; display: block; margin-bottom: 8px; }
+  .row { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<h1>Claude wants to send to <span id="chat"></span></h1>
+<div class="muted" id="sub"></div>
+<div id="msg"></div>
+<div class="row"><span class="muted" id="timer"></span><button id="cancel">Cancel</button><button id="send" class="primary">Send</button></div>
+<script src="confirm.js"></script>
+</body>
+</html>

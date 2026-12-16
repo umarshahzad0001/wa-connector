@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Welcome to WA Connector</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { max-width: 640px; margin: 0 auto; padding: 24px 28px; }
+  li { margin: 6px 0; }
+  .row { justify-content: flex-end; margin-top: 20px; }
+  label.agree { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>Before you link WhatsApp</h1>
+<p>WA Connector opens WhatsApp Web on this PC and lets Claude read and send messages in the chats you choose.</p>
+<ul>
+  <li><b>Unofficial.</b> WA Connector is not made by, affiliated with or endorsed by Meta, WhatsApp or Anthropic. It uses WhatsApp Web through an open-source library (wa-js).</li>
+  <li><b>Your number can be banned.</b> WhatsApp's terms do not allow unofficial clients or automation. WhatsApp may restrict or ban the number you link. You use WA Connector at your own risk.</li>
+  <li><b>What Claude reads leaves this PC.</b> Messages, names and files Claude reads go to Anthropic through your own Claude account, under your Claude plan's terms. WA Connector itself sends nothing to its makers.</li>
+  <li><b>You stay in control.</b> Every chat starts hidden from Claude. You choose which chats Claude may read or send to, sends ask for your approval by default, and the kill switch stops all sending.</li>
+</ul>
+<label class="agree"><input id="agree" type="checkbox"> <span>I understand and accept these risks.</span></label>
+<div class="row"><button id="quit">Quit</button><button id="go" class="primary" disabled>Continue</button></div>
+<script src="welcome.js"></script>
+</body>
+</html>

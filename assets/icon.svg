@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#17744d"/>
+  <!-- speech bubble -->
+  <path d="M60 64h136a20 20 0 0 1 20 20v76a20 20 0 0 1-20 20H118l-38 30v-30H60a20 20 0 0 1-20-20V84a20 20 0 0 1 20-20z" fill="#fff"/>
+  <!-- two linked nodes: a chat connected to an assistant -->
+  <circle cx="94" cy="122" r="18" fill="#17744d"/>
+  <circle cx="162" cy="122" r="18" fill="#17744d"/>
+  <rect x="94" y="114" width="68" height="16" rx="8" fill="#17744d"/>
+</svg>

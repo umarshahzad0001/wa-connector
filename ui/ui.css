@@ -1,0 +1,23 @@
+:root { color-scheme: light dark; --line: #8884; --accent: #17744d; /* white on it: 5.7:1 */ }
+* { box-sizing: border-box; }
+body { font: 14px/1.45 "Segoe UI", system-ui, sans-serif; margin: 0; padding: 16px 20px; }
+header { display: flex; align-items: baseline; gap: 12px; }
+h1 { font-size: 18px; margin: 0 0 8px; }
+.muted { opacity: .7; }
+nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+nav button { border: 0; background: none; padding: 8px 12px; font: inherit; cursor: pointer; border-bottom: 2px solid transparent; color: inherit; }
+nav button.on { border-bottom-color: var(--accent); font-weight: 600; }
+.row { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+input[type=search] { flex: 1; padding: 6px 8px; font: inherit; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-weight: 600; position: sticky; top: 0; background: Canvas; }
+td small { opacity: .6; }
+select, input[type=number] { font: inherit; padding: 3px 6px; }
+input[type=number] { width: 90px; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 12px 0; }
+fieldset label { margin-right: 16px; }
+.switch { display: block; margin: 8px 0; }
+button { font: inherit; padding: 5px 12px; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 4px; }
+.err { color: #c0392b; }

@@ -1,0 +1,7 @@
+*.log
+.impeccable/
+dist/
+node_modules/
+spike/
+spike/**/node_modules/
+spike/wajs/.userdata/

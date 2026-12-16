@@ -1,0 +1,38 @@
+# Build the Windows installer and publish it as a GitHub Release when a version tag (v1.2.3) is pushed.
+# Installed copies of WA Connector find it there and update themselves (electron-updater, latest.yml).
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write # create the release and upload the installer
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Version from the tag
+        shell: bash
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+      # One draft release first: electron-builder uploads files in parallel and would otherwise create one
+      # release per file, leaving latest.yml outside the release the updater reads.
+      - name: Create draft release
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" --draft --title "WA Connector ${GITHUB_REF_NAME#v}" --notes ""
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and upload to the draft
+        run: npx electron-builder --win nsis --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the release
+        shell: bash
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

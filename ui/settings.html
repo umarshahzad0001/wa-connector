@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>WA Connector settings</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header>
+  <h1>WA Connector settings</h1>
+  <span id="status" class="muted"></span>
+</header>
+<nav>
+  <button data-tab="chats" class="on">Chats</button>
+  <button data-tab="sending">Sending</button>
+  <button data-tab="log">Send log</button>
+  <button data-tab="claude">Connect to Claude</button>
+</nav>
+
+<section id="chats">
+  <p class="muted">Claude sees only chats set to <b>Read</b> or <b>Read + send</b>. Everything else is hidden from it.</p>
+  <div class="row">
+    <input id="q" type="search" placeholder="Search chats" aria-label="Search chats">
+    <label><input id="onlyShared" type="checkbox"> Shared only</label>
+  </div>
+  <table>
+    <thead><tr><th>Chat</th><th>Access</th><th>Confirm each send</th></tr></thead>
+    <tbody id="chatRows"></tbody>
+  </table>
+</section>
+
+<section id="sending" hidden>
+  <label class="switch"><input id="kill" type="checkbox"> <b>Kill switch</b>: block every send from Claude</label>
+  <fieldset>
+    <legend>Rate limit</legend>
+    <label>Per minute <input id="perMinute" type="number" min="1" max="60"></label>
+    <label>Per hour <input id="perHour" type="number" min="1" max="1000"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Outbox folder</legend>
+    <p class="muted">Claude can send only files inside this folder.</p>
+    <div class="row"><code id="outbox">Not set</code> <button id="pickOutbox">Choose…</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Local port</legend>
+    <label>Port <input id="port" type="number" min="1024" max="65535"></label>
+    <p class="muted">Claude connects to WA Connector on this port. Restart WA Connector after changing it.</p>
+  </fieldset>
+</section>
+
+<section id="log" hidden>
+  <table>
+    <thead><tr><th>Time</th><th>Chat</th><th>What</th><th>Result</th></tr></thead>
+    <tbody id="logRows"></tbody>
+  </table>
+</section>
+
+<section id="claude" hidden>
+  <fieldset>
+    <legend>Claude Desktop</legend>
+    <p id="desktopState" class="muted">Checking…</p>
+    <div class="row"><button id="connectDesktop" class="primary">Connect to Claude Desktop</button></div>
+    <p class="muted">Then fully quit Claude Desktop (tray icon, Quit) and open it again. Turn on the <b>wa-connector</b> connector in a chat.</p>
+  </fieldset>
+  <fieldset>
+    <legend>Claude Code</legend>
+    <p class="muted">Run this once in a terminal:</p>
+    <pre id="codeCmd"></pre>
+    <div class="row"><button id="copyCode">Copy command</button></div>
+  </fieldset>
+</section>
+
+<script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "name": "wa-connector",
+  "version": "0.1.0",
+  "description": "Lets Claude read and send WhatsApp messages in the chats you choose, through a local MCP server",
+  "main": "main.js",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "electron test/electron/confirm.e2e.js",
+    "dist": "electron-builder --win nsis",
+    "icons": "electron scripts/make-icons.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@wppconnect/wa-js": "4.8.6",
+    "electron-updater": "6.8.12"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.1"
+  },
+  "productName": "WA Connector",
+  "author": "WA Connector",
+  "license": "Apache-2.0",
+  "build": {
+    "appId": "com.waconnector.app",
+    "productName": "WA Connector",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "bridge.js",
+      "preload-*.js",
+      "lib/**",
+      "mcp/**",
+      "ui/**",
+      "assets/icon.ico",
+      "assets/tray*.png",
+      "node_modules/**",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "!**/test/**"
+    ],
+    "extraFiles": [
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WA Connector",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "umarshahzad0001",
+        "repo": "wa-connector",
+        "releaseType": "draft"
+      }
+    ]
+  }
+}
